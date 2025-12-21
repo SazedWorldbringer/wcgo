@@ -1,0 +1,2 @@
+# Unix wc in Go
+
