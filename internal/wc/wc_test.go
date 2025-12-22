@@ -70,3 +70,31 @@ is affectionately dedicated.`),
 		}
 	}
 }
+
+func TestCountWords(t *testing.T) {
+	tests := []struct {
+		name    string
+		content []byte
+		want    int
+	}{
+		{
+			name:    "nothing",
+			content: []byte(""),
+			want:    0,
+		},
+		{
+			name:    "long",
+			content: []byte("To my brother Captain Valentine Giles, R.G."),
+			want:    7,
+		},
+	}
+
+	for _, tc := range tests {
+		got := CountWords(tc.content)
+
+		if got != tc.want {
+			t.Errorf("Fail: want: %d, got: %d\n", tc.want, got)
+		}
+	}
+
+}

@@ -1,18 +1,36 @@
 package wc
 
-func CountBytes(bytes []byte) int {
-	count := len(bytes)
+import "unicode"
+
+func CountBytes(data []byte) int {
+	count := len(data)
 	return count
 }
 
-func CountLines(bytes []byte) int {
+func CountLines(data []byte) int {
 	count := 0
 
-	for _, byte := range bytes {
-		if byte == '\n' {
+	for _, b := range data {
+		if b == '\n' {
 			count++
 		}
 	}
 
 	return count
+}
+
+func CountWords(data []byte) int {
+	wordCount := 0
+	inWord := false
+
+	for _, r := range string(data) {
+		if unicode.IsSpace(r) {
+			inWord = false
+		} else if !inWord {
+			inWord = true
+			wordCount++
+		}
+	}
+
+	return wordCount
 }

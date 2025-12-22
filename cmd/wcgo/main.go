@@ -23,9 +23,11 @@ func newMetadata() *metadata {
 func (m *metadata) populate(bytes []byte) {
 	byteCount := wc.CountBytes(bytes)
 	lineCount := wc.CountLines(bytes)
+	wordCount := wc.CountWords(bytes)
 
 	m.bytes += byteCount
 	m.lines += lineCount
+	m.words += wordCount
 }
 
 func populateMetadataFromReader(reader bufio.Reader, fileMetadata *metadata) {
@@ -50,6 +52,7 @@ func main() {
 
 	bytesFlag := flag.Bool("c", false, "Count the bytes in file/stdin")
 	linesFlag := flag.Bool("l", false, "Count the bytes in file/stdin")
+	wordsFlag := flag.Bool("w", false, "Count the words in file/stdin")
 	flag.Parse()
 
 	args := flag.Args()
@@ -78,7 +81,11 @@ func main() {
 		fmt.Println(fileMetadata.lines, fileName)
 	}
 
-	if !*bytesFlag && !*linesFlag {
-		fmt.Println(fileMetadata.lines, fileMetadata.bytes, fileName)
+	if *wordsFlag {
+		fmt.Println(fileMetadata.words, fileName)
+	}
+
+	if !*bytesFlag && !*linesFlag && !*wordsFlag {
+		fmt.Println(fileMetadata.lines, fileMetadata.words, fileMetadata.bytes, fileName)
 	}
 }
